@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Updates and Standing Your Ground</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: blue hero + sticky section bar, then white rounded task cards on a light-blue ground. Blue leads, orange only for badges and score. */
+:root{
+  --blue:#207FDC; --deep:#096DCE; --orange:#F97806; --sky:#E8F4FD; --white:#FFFFFF;
+  --ink:#0A2540; --muted:#4A6480; --line:rgba(32,127,220,.18);
+  --bg:var(--sky); --card:var(--white); --soft:#F3F9FE; --link:#096DCE; --on-blue:#FFFFFF;
+  --btn:#207FDC; --btn-ink:#FFFFFF; --okbg:#E1EFFC; --shadow:0 1px 2px rgba(9,109,206,.06);
+  --font:'Geologica',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1D31; --card:#12304F; --soft:#0F2740; --ink:#EAF3FC; --muted:#A5BDD4; --line:rgba(130,185,240,.22);
+  --link:#7DBBF5; --okbg:#173E66; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1D31; --card:#12304F; --soft:#0F2740; --ink:#EAF3FC; --muted:#A5BDD4; --line:rgba(130,185,240,.22);
+  --link:#7DBBF5; --okbg:#173E66; --shadow:none; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
+.wrap{max-width:980px;margin:0 auto}
+.band{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#207FDC,#096DCE);color:var(--on-blue);
+  margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:64px}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;opacity:.9;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,5.5vw,48px);font-weight:600;margin:18px 0 12px;max-width:16em}
+.hero p.sub{font-size:17px;font-weight:300;max-width:38em;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 12px;display:inline-flex;gap:6px;align-items:center}
+.hero svg.deco{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:44px;z-index:1;display:block}
+/* nav */
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--deep);padding-block:8px}
+nav.bar .wrap{display:flex;align-items:center;gap:10px}
+nav.bar .pills{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding-block:2px}
+nav.bar .pills::-webkit-scrollbar{display:none}
+nav.bar button{flex:none;font:inherit;font-size:13px;font-weight:500;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+nav.bar button.on{background:#fff;color:#096DCE;border-color:#fff}
+.score{flex:none;background:var(--orange);color:#0A2540;font-weight:600;font-size:13px;border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums}
+/* parts + sections */
+main{padding-block:28px 56px;display:flex;flex-direction:column;gap:22px}
+.part{margin-top:20px;padding:26px 24px;border-radius:24px;background:linear-gradient(135deg,#207FDC,#096DCE);color:#fff;position:relative;overflow:hidden}
+.part h2{font-size:clamp(22px,3.6vw,30px);margin:10px 0 6px}
+.part p{font-weight:300;max-width:40em}
+.badge{display:inline-block;background:var(--orange);color:#0A2540;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 11px}
+.part .ring{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.part .ring2{position:absolute;right:50px;bottom:-40px;width:80px;height:80px;border:2px solid rgba(255,255,255,.2);border-radius:50%}
+.sec{display:flex;flex-direction:column;gap:16px;scroll-margin-top:70px}
+.sechead{display:flex;gap:14px;align-items:center;margin-top:10px}
+.sechead svg{flex:none;width:44px;height:44px;padding:9px;border-radius:50%;background:var(--card);border:1px solid var(--line);stroke:var(--link);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sechead h3{font-size:clamp(20px,3vw,25px)}
+.lead{color:var(--muted);font-size:15px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.thead{display:flex;gap:12px;align-items:flex-start}
+.tnum{flex:none;background:var(--orange);color:#0A2540;font-weight:600;font-size:12px;border-radius:99px;padding:3px 11px;margin-top:3px;white-space:nowrap}
+.thead h4{font-size:18px}
+.instr{color:var(--muted);font-size:15px;margin:8px 0 14px}
+.tbody{display:flex;flex-direction:column;gap:10px;min-width:0}
+.src{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.btn{font:inherit;font-size:14px;font-weight:500;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:99px;padding:7px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--line)}
+.btn.sm{padding:4px 12px;font-size:13px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,nav button:focus-visible,.opt:focus-within{outline:2px solid var(--orange);outline-offset:2px}
+.res{font-weight:600;font-variant-numeric:tabular-nums;background:var(--okbg);color:var(--link);border-radius:99px;padding:5px 14px;font-size:14px}
+/* media */
+.media{display:flex;flex-direction:column;gap:12px}
+.mhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:var(--orange);color:#0A2540;font-size:12px;font-weight:600;border-radius:99px;padding:3px 11px}
+audio{width:100%}
+video{width:100%;max-height:70vh;border-radius:14px;background:#0A2540}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--soft)}
+details summary{cursor:pointer;font-weight:500;color:var(--link);font-size:14px}
+details p{margin-top:8px;font-size:15px}
+details small{display:block;margin-top:8px;color:var(--muted)}
+/* rows + fields */
+.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{flex:none;width:24px;font-weight:600;color:var(--link);font-variant-numeric:tabular-nums}
+.row .t{flex:1 1 240px;min-width:0}
+.fw{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.mk{font-weight:700;font-size:14px;min-width:14px}
+select,input[type=text],textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;max-width:100%;min-width:0}
+select{cursor:pointer}
+input[type=text]{width:11em}
+textarea{width:100%;resize:vertical;min-height:84px;line-height:1.5}
+.fw.ok select,.fw.ok input{border-color:var(--blue);background:var(--okbg)}
+.fw.ok .mk{color:var(--link)}.fw.ok .mk::before{content:"✓"}
+.fw.bad select,.fw.bad input{border-color:var(--orange);border-width:2px}
+.fw.bad .mk::before{content:"✕";color:var(--ink);background:var(--orange);border-radius:50%;display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;font-size:11px}
+.grp{display:flex;flex-direction:column;gap:6px;flex:1 1 100%}
+.grp.inl{flex-direction:row;flex-wrap:wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;background:var(--card);font-size:15px}
+.opt input{margin-top:5px;accent-color:var(--blue)}
+.opt.chosen{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--blue)}
+.opt.right::after{content:"✓";margin-left:auto;font-weight:700;color:var(--link)}
+.opt.wrong{border:2px solid var(--orange)}
+.opt.wrong::after{content:"✕";margin-left:auto;font-weight:700}
+.opt span{min-width:0}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.w{font:inherit;font-size:14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 12px;cursor:default}
+button.w{cursor:pointer}button.w:disabled{opacity:.3;cursor:default}
+.bld{flex-direction:column;align-items:stretch;gap:8px;flex:1 1 100%}
+.outl{min-height:42px;border:1.5px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.outl .w{background:var(--okbg);border-color:var(--blue)}
+.fw.bad .outl{border:2px solid var(--orange)}.fw.ok .outl{border-color:var(--blue);border-style:solid}
+ol.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1 1 100%;counter-reset:o}
+ol.ord li{counter-increment:o;display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+ol.ord li::before{content:counter(o);font-weight:600;color:var(--link);width:18px}
+ol.ord li .ot{flex:1;min-width:0}
+ol.ord li .ob{display:flex;gap:4px}
+ol.ord li .ob button{font-size:11px;border:1px solid var(--line);background:var(--soft);color:var(--link);border-radius:8px;cursor:pointer;width:28px;height:26px}
+ol.ord li.ok{background:var(--okbg);border-color:var(--blue)}ol.ord li.ok .ot::after{content:"  ✓";font-weight:700;color:var(--link)}
+ol.ord li.bad{border:2px solid var(--orange)}ol.ord li.bad .ot::after{content:"  ✕";font-weight:700}
+.hint{font-size:13px;color:var(--muted)}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.starters .w{font-size:13px}
+.detect{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.detect .w.done{background:var(--okbg);border-color:var(--blue);color:var(--link)}
+.detect .w.done::before{content:"✓ "}
+.openf{display:flex;flex-direction:column;gap:6px;flex:1 1 100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mini{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mini h5{margin:0;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
+.mini label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mini select{width:100%}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.note.hand{font-family:var(--font);font-weight:400}
+.note ul{margin:6px 0 0;padding-left:18px}
+.timer{display:inline-flex;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 16px}
+.timer b{font-size:20px;font-variant-numeric:tabular-nums;min-width:3.2ch}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:4px 0}
+.ck input{margin-top:5px;accent-color:var(--blue);width:16px;height:16px}
+.pbar{height:8px;border-radius:99px;background:var(--okbg);overflow:hidden;flex:1 1 120px;min-width:80px}
+.pbar i{display:block;height:100%;background:var(--blue);width:0}
+.resrow{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.resrow span.l{flex:2 1 200px;min-width:0}
+.resrow span.s{flex:none;width:56px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--link);border-radius:99px;padding:5px 14px;cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cardnote{font-size:14px;color:var(--muted)}
+footer{padding-block:8px 40px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:520px){.card{padding:16px}.part{padding:20px 18px}input[type=text]{width:9em}}
+@media (prefers-reduced-motion:no-preference){.btn,.opt,.w{transition:background .15s,border-color .15s}}
+</style>
+
+<header class="hero band">
+  <svg class="deco" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+    <circle cx="880" cy="70" r="120" opacity=".22"/><circle cx="880" cy="70" r="70" opacity=".22"/>
+    <circle cx="90" cy="300" r="46" opacity=".2"/><circle cx="640" cy="40" r="10" opacity=".4"/><circle cx="760" cy="250" r="6" opacity=".5"/>
+    <path d="M700 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" opacity=".55"/>
+    <path d="M940 250l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" opacity=".45"/>
+    <path d="M0 250c120-40 220 40 340 0s220-40 340 0" opacity=".18"/><path d="M0 280c120-40 220 40 340 0s220-40 340 0" opacity=".12"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">English for Professional Purposes · B1–B2</span>
+    <h1>Updates, instructions and standing your ground</h1>
+    <p class="sub">Interactive tasks for Business Partner B1, Unit 3. Listen to a stand-up meeting, watch two ways Beata handles Clarice, then practise the language and speak.</p>
+    <div class="chips"><span class="chip">3 audio tracks</span><span class="chip">3 video clips</span><span class="chip" id="chipTasks">tasks</span><span class="chip">auto-checked + speaking</span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C120 4 220 44 360 26S620 0 760 20s170 18 240 4V44H0z" style="fill:var(--bg)"/></svg>
+</header>
+
+<nav class="bar band" aria-label="Sections"><div class="wrap"><div class="pills" id="pills"></div><div class="score" id="score" title="Points from checked tasks">★ 0 / 0</div></div></nav>
+
+<div class="wrap"><main id="main"></main>
+<footer>Indi Lingua Studio · Tasks based on Business Partner B1 Unit 3 audio, video and exercises. Transcripts were generated from the recordings.</footer></div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const store={ok:(()=>{try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return true}catch(e){return false}})(),
+  get(k){try{return this.ok?localStorage.getItem("fl3-"+k):null}catch(e){return null}},
+  set(k,v){try{if(this.ok)localStorage.setItem("fl3-"+k,v)}catch(e){}},
+  clear(){try{if(this.ok)Object.keys(localStorage).filter(k=>k.startsWith("fl3-")).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}
+  for(const c of k.flat(9))if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e}
+let idc=0;const uid=()=>"f"+(++idc);
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,seed){const r=rng(seed||idc*7919+13),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const norm=s=>String(s).trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;]+$/,"").replace(/\s+/g," ");
+function mark(el,st){el.classList.remove("ok","bad");if(st)el.classList.add(st)}
+const ICONS={ear:'<path d="M7 10a5 5 0 0 1 10 0c0 3-2 3.5-2 6a3 3 0 0 1-6 1"/><path d="M10 10a2 2 0 0 1 4 0"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',star:'<path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 15.8 6.8 19l1.4-5.9-4.6-4 6-.5z"/>',book:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>'};
+const ico=n=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.innerHTML=ICONS[n]||ICONS.star;return s};
+
+/* ---------- fields (each: el, pts, score(), show(), reset()) ---------- */
+function sel(opts,ans){const o=opts.map(x=>Array.isArray(x)?x:[x,x]);const s=h("select",{id:uid()},h("option",{value:""},"Choose…"),o.map(([v,l])=>h("option",{value:v},l)));
+  const mk=h("span",{class:"mk","aria-hidden":"true"});const el=h("span",{class:"fw"},s,mk);
+  return{el,pts:1,score(){const ok=s.value===ans;mark(el,ok?"ok":"bad");return ok?1:0},show(){s.value=ans;mark(el,"ok")},reset(){s.value="";mark(el,"")}}}
+function txt(ans,o={}){const i=h("input",{type:"text",id:uid(),autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Your answer"});if(o.w)i.style.width=o.w;
+  const mk=h("span",{class:"mk","aria-hidden":"true"});const el=h("span",{class:"fw"},i,mk);const list=Array.isArray(ans)?ans:[ans];
+  const good=v=>list.some(a=>a instanceof RegExp?a.test(v.trim()):norm(a)===norm(v));
+  return{el,pts:1,score(){const ok=good(i.value);mark(el,ok?"ok":"bad");return ok?1:0},show(){i.value=o.show||list.find(a=>typeof a==="string");mark(el,"ok")},reset(){i.value="";mark(el,"")}}}
+function rad(opts,ans,o={}){const name=uid();const labs=shuffle(opts,o.seed).map(t=>{const inp=h("input",{type:"radio",name,value:t});const l=h("label",{class:"opt"},inp,h("span",{},t));
+    inp.addEventListener("change",()=>{labs.forEach(x=>x.l.classList.remove("chosen","right","wrong"));l.classList.add("chosen")});return{l,inp,t}});
+  const el=h("div",{class:"grp"+(o.inline?" inl":""),role:"radiogroup"},labs.map(x=>x.l));
+  return{el,pts:1,score(){const c=labs.find(x=>x.inp.checked);labs.forEach(x=>x.l.classList.remove("right","wrong"));if(c)c.l.classList.add(c.t===ans?"right":"wrong");return c&&c.t===ans?1:0},
+    show(){labs.forEach(x=>{x.inp.checked=x.t===ans;x.l.classList.remove("right","wrong","chosen");if(x.t===ans)x.l.classList.add("right")})},
+    reset(){labs.forEach(x=>{x.inp.checked=false;x.l.classList.remove("right","wrong","chosen")})}}}
+function order(items,o={}){let arr=shuffle(items,o.seed);if(arr.every((x,i)=>x===items[i]))arr.reverse();const ul=h("ol",{class:"ord"});
+  const draw=st=>{ul.innerHTML="";arr.forEach((t,i)=>ul.append(h("li",{class:st?(arr[i]===items[i]?"ok":"bad"):""},h("span",{class:"ot"},t),
+    h("span",{class:"ob"},h("button",{type:"button","aria-label":"Move up",onclick(){mv(i,-1)}},"▲"),h("button",{type:"button","aria-label":"Move down",onclick(){mv(i,1)}},"▼")))))};
+  const mv=(i,d)=>{const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];draw(false)};draw(false);
+  return{el:ul,pts:items.length,score(){draw(true);return arr.filter((x,i)=>x===items[i]).length},show(){arr=items.slice();draw(true)},reset(){arr=shuffle(items,(o.seed||5)+99);if(arr.every((x,i)=>x===items[i]))arr.reverse();draw(false)}}}
+function build(words){const ans=words.join(" ");let picked=[];const base=shuffle(words.map((w,i)=>i));const bank=h("div",{class:"bank"}),out=h("div",{class:"outl","aria-live":"polite"}),mk=h("span",{class:"mk"});
+  const el=h("div",{class:"fw bld"},out,bank,mk);const draw=()=>{bank.innerHTML="";out.innerHTML="";base.forEach(i=>bank.append(h("button",{type:"button",class:"w",disabled:picked.includes(i),onclick(){picked.push(i);mark(el,"");draw()}},words[i])));
+    picked.forEach((i,k)=>out.append(h("button",{type:"button",class:"w",title:"Remove",onclick(){picked.splice(k,1);mark(el,"");draw()}},words[i])))};draw();
+  return{el,pts:1,score(){const ok=norm(picked.map(i=>words[i]).join(" "))===norm(ans);mark(el,ok?"ok":"bad");return ok?1:0},show(){picked=words.map((w,i)=>i);draw();mark(el,"ok")},reset(){picked=[];draw();mark(el,"")}}}
+function ntx(id,o={}){const ta=h("textarea",{id:"ta-"+id,placeholder:o.ph||"Write your notes here…",rows:o.rows||3});const saved=store.get(id);if(saved)ta.value=saved;
+  ta.addEventListener("input",()=>{store.set(id,ta.value);upd()});const wrap=h("div",{class:"openf"});if(o.label)wrap.append(h("div",{class:"hint"},o.label));
+  if(o.starters)wrap.append(h("div",{class:"starters"},o.starters.map(s=>h("button",{type:"button",class:"w",onclick(){ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+s+" ";ta.focus();store.set(id,ta.value);upd()}},s))));
+  wrap.append(ta);let det=null,wc=null;if(o.detect){det=h("div",{class:"detect"},o.detect.map(d=>h("span",{class:"w","data-re":d.re.source,"data-f":d.re.flags},d.label)));wrap.append(det)}
+  if(o.count){wc=h("div",{class:"hint"});wrap.append(wc)}
+  if(o.model)wrap.append(h("details",{},h("summary",{},o.modelLabel||"Show a model answer"),h("p",{html:o.model})));
+  function upd(){if(det)[...det.children].forEach(c=>c.classList.toggle("done",new RegExp(c.dataset.re,c.dataset.f).test(ta.value)));if(wc){const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+" words"+(o.count?" · target "+o.count:"")}}upd();
+  return{el:wrap,pts:0,score(){return 0},show(){},reset(hard){if(hard){ta.value="";store.set(id,"");upd()}}}}
+function gaps(ctx,str,answers,o={}){const parts=str.split("___");const out=[parts[0]];answers.forEach((a,i)=>{out.push(ctx.f(txt(a,o)),parts[i+1]||"")});return out}
+function poll(opts){const name=uid();return h("div",{class:"grp inl"},opts.map(t=>h("label",{class:"opt"},h("input",{type:"radio",name,value:t}),h("span",{},t))))}
+const words=a=>h("div",{class:"bank"},a.map(x=>h("span",{class:"w"},x)));
+function row(n,...c){return h("div",{class:"row"},h("span",{class:"n"},n),h("div",{class:"t"},...c))}
+function rowi(n,left,fld){return h("div",{class:"row"},h("span",{class:"n"},n),h("div",{class:"t"},left),fld)}
+function note(html){return h("div",{class:"note",html})}
+
+/* ---------- registry, tasks, media ---------- */
+const main=document.getElementById("main");const secs=[];const tasks=[];let cur=null,tn=0;
+function part(n,title,sub){main.append(h("div",{class:"part"},h("span",{class:"ring"}),h("span",{class:"ring2"}),h("span",{class:"badge"},"Part "+n),h("h2",{},title),h("p",{},sub)))}
+function sec(id,label,title,lead,icon){cur={id,label,tasks:[]};secs.push(cur);cur.el=h("section",{id,class:"sec"},h("div",{class:"sechead"},ico(icon),h("div",{},h("h3",{},title),lead&&h("p",{class:"lead"},lead))));main.append(cur.el)}
+const add=el=>cur.el.append(el);
+function media(kind,src,cap,title,paras){const m=kind==="video"?h("video",{controls:true,playsinline:true,preload:"metadata",src}):h("audio",{controls:true,preload:"metadata",src});
+  add(h("div",{class:"card media"},h("div",{class:"mhead"},h("span",{class:"tag"},cap),h("strong",{},title)),m,
+  h("details",{},h("summary",{},"Show transcript (check after listening)"),paras.map(p=>h("p",{html:p})),h("small",{},"Machine-generated transcript. Compare it with the audioscript in your Coursebook."))))}
+function task(title,instr,bodyFn,o={}){const n=++tn;const fields=[];const ctx={f(x){fields.push(x);return x.el}};const body=h("div",{class:"tbody"},bodyFn(ctx));
+  const T={n,title,sec:cur.label,pts:fields.reduce((a,f)=>a+f.pts,0),score:0,done:false};tasks.push(T);cur.tasks.push(T);
+  const res=h("span",{class:"res",hidden:true});const foot=h("div",{class:"foot"});
+  if(T.pts>0){foot.append(h("button",{type:"button",class:"btn",onclick(){let s=0;fields.forEach(f=>s+=f.score());T.score=s;T.done=true;res.hidden=false;res.textContent=s+" / "+T.pts;refresh()}},"Check"),
+    h("button",{type:"button",class:"btn ghost",onclick(){fields.forEach(f=>f.show());T.score=T.pts;T.done=false;res.hidden=true;refresh()}},"Show answers"),
+    h("button",{type:"button",class:"btn ghost",onclick(){fields.forEach(f=>f.reset(false));T.score=0;T.done=false;res.hidden=true;refresh()}},"Try again"),res)}
+  T.reset=()=>{fields.forEach(f=>f.reset(true));T.score=0;T.done=false;res.hidden=true};
+  add(h("div",{class:"card"},h("div",{class:"thead"},h("span",{class:"tnum"},"Task "+n),h("div",{},h("h4",{},title),o.src&&h("div",{class:"src"},o.src))),instr&&h("p",{class:"instr",html:instr}),body,T.pts>0?foot:null))}
+function refresh(){let s=0,t=0;tasks.forEach(k=>{t+=k.pts;if(k.done)s+=k.score});document.getElementById("score").textContent="★ "+s+" / "+t;renderRes&&renderRes()}
+let renderRes=null;
+
+/* generic builders */
+function mcs(ctx,items,seed0){return items.map((it,i)=>h("div",{class:"row"},h("span",{class:"n"},i+1),h("div",{class:"t"},h("strong",{style:"font-weight:500"},it.q),ctx.f(rad(it.o,it.o[0],{seed:(seed0||3)+i*17})))))}
+function sels(ctx,items,opts){return items.map((it,i)=>rowi(i+1,it[0],ctx.f(sel(opts,it[1]))))}
+const TF=["True","False"];
+function tfs(ctx,items){return items.map((it,i)=>h("div",{class:"row"},h("span",{class:"n"},i+1),h("div",{class:"t"},it[0]),ctx.f(rad(TF,it[1]?"True":"False",{inline:true,seed:1}))))}
+function match(ctx,left,ends,ans){const o=Object.entries(ends).map(([k,v])=>[k,k+"  "+v]);return left.map((l,i)=>rowi(i+1,l,ctx.f(sel(o,ans[i]))))}
+function timer(sec){let t=sec,iv=null;const b=h("b",{},fmt(t));function fmt(x){return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")}
+  const go=h("button",{type:"button",class:"btn sm",onclick(){if(iv){clearInterval(iv);iv=null;go.textContent="Start"}else{if(t<=0)t=sec;go.textContent="Pause";iv=setInterval(()=>{t--;b.textContent=fmt(Math.max(t,0));if(t<=0){clearInterval(iv);iv=null;go.textContent="Start";b.textContent="Time!"}},1000)}}},"Start");
+  return h("div",{class:"timer"},b,go,h("button",{type:"button",class:"btn ghost sm",onclick(){clearInterval(iv);iv=null;t=sec;b.textContent=fmt(t);go.textContent="Start"}},"Reset"))}
+function checklist(id,items){return h("div",{},items.map((t,i)=>{const k=id+i;const c=h("input",{type:"checkbox",id:"ck-"+k});c.checked=store.get(k)==="1";c.addEventListener("change",()=>store.set(k,c.checked?"1":"0"));return h("label",{class:"ck",for:"ck-"+k},c,h("span",{},t))}))}
+
+/* =========================================================
+   PART 1 — UPDATES (audio 3.04, 3.05, 3.06)
+   ========================================================= */
+part(1,"Asking for and giving updates","Stand-up meetings: what each person says, how the team leader reports to her boss, and the language that makes an update clear.");
+
+sec("lead","Lead-in","Lead-in: updates and action items","Learn four key terms, then talk about your own week.","book");
+task("Match the term to the definition","Choose the correct term for each definition.",c=>
+  sels(c,[["the most recent information about a situation","an update"],["to tell someone the most recent information about a situation","to update someone"],
+  ["the thing that needs to be done","an action item"],["to do a specific thing that needs to be done, especially after discussing it","to action something"]],["an update","to update someone","an action item","to action something"]),{src:"Coursebook · Lead-in 1A"});
+task("Use the new words","Complete each sentence with <b>update</b>, <b>action item</b> or <b>actioned</b>.",c=>[words(["update","action item","actioned"]),
+  ["Could you give me an ___ on the Shanghai order?|update","I'll ___ the whole team as soon as I hear from the supplier.|update","The first ___ after the meeting is to send the new schedule to all departments.|action item","Everything we agreed was ___ by Friday.|actioned","Please ___ me on the budget before the end of the day.|update"]
+  .map((s,i)=>{const[t,a]=s.split("|");return row(i+1,gaps(c,t,[a]))})]);
+task("Talk about it","Discuss with a partner, then make notes. Your notes are saved in this browser.",c=>[
+  c.f(ntx("lead1",{label:"1  What kinds of updates do you give and receive in a typical week?",starters:["I usually update…","Every week I receive an update on…","I give updates by…"]})),
+  c.f(ntx("lead2",{label:"2  What action items do you have at the moment?",starters:["My most urgent action item is…","I need to follow up on…"]})),
+  c.f(ntx("lead3",{label:"3  What kinds of meetings do you attend, or have you attended?",starters:["I attend…","The longest meeting I’ve been to was…","The aim of these meetings is…"]}))],{src:"Coursebook · Lead-in 1A–B"});
+
+sec("meet","Listening 1","Listening 1: a new kind of meeting","A team leader explains a new procedure.","ear");
+media("audio","media/a3-04.mp3","Audio 3.04","A team leader explains a new procedure for meetings",[
+  "Welcome to our first stand-up meeting. No sitting down. The idea is that these meetings will be over very fast, not more than 15 minutes, and the aim is to bring us all up to date about what is going on in the team. This is very important. It is for all of us, not just for management.",
+  "From today these take place every morning at 9am. This is a new type of meeting for most of us, so I will just explain what we plan to do. It's very simple. I will start by throwing this ball to a person. The person with the ball then gives the rest of us three pieces of information. One, what they did yesterday. Two, what they planned for today. Three, any problems or impediments that they see.",
+  "That's it. No discussion. They then throw the ball to another person who answers the same three questions. We go on until everyone has spoken. After the meeting, I will then follow up and speak to individuals about any action items. Any questions? No? Good. OK, let's start with Jack. Catch!"]);
+task("What type of meeting is it?","Listen to Audio 3.04 and choose the answer.",c=>c.f(rad(["A stand-up meeting","A project review meeting","A board meeting","A training session"],"A stand-up meeting",{seed:8})),{src:"Coursebook · 2A"});
+task("Listen again: details","Listen again and answer the questions.",c=>[
+  ...mcs(c,[{q:"How long does she expect the meeting to take?",o:["No more than 15 minutes","About 30 minutes","Up to an hour","As long as it takes"]},
+    {q:"What is the aim of the meeting?",o:["To bring everyone up to date on what is going on in the team","To solve the team’s biggest problems","To give management new instructions","To plan the team’s holidays"]},
+    {q:"How often will the meetings take place?",o:["Every morning","Every Monday","Twice a week","Once a month"]}],21),
+  row(4,"What time will the meetings start? ",c.f(txt([/\b(9|nine)\b/i],{w:"7em",show:"9 am"}))),
+  ...mcs(c,[{q:"What is the ball for?",o:["It shows who speaks next: the person with the ball gives their information, then throws it to someone else","It is a game to make the team laugh","It shows who the team leader is","It keeps people awake in the meeting"]}],41).map((r,i)=>{r.firstChild.textContent=5;return r}),
+  h("div",{class:"row"},h("span",{class:"n"},6),h("div",{class:"t"},h("strong",{style:"font-weight:500"},"What information will each person give? Put the three points in the order the leader gives them."),c.f(order(["What they did yesterday","What they planned for today","Any problems or impediments"],{seed:4})))),
+  ...mcs(c,[{q:"What will happen after the meeting?",o:["The leader will speak to individuals about action items","There will be a long group discussion","Everyone will write a report","The meeting will continue in the canteen"]}],61).map(r=>{r.firstChild.textContent=7;return r})],{src:"Coursebook · 2B"});
+task("True or false?","Decide whether each statement about the new procedure is true or false.",c=>tfs(c,[["Everybody sits down during the meeting.",false],["The meeting is only for managers.",false],["People discuss each update before the next person speaks.",false],["The team leader speaks to people individually after the meeting.",true],["Jack speaks first.",true]]));
+
+sec("three","Listening 2","Listening 2: three updates","Jack, Sal and Tom each give their information.","ear");
+media("audio","media/a3-05.mp3","Audio 3.05","Three participants give their updates",[
+  "<b>Jack:</b> Okay, yesterday I worked on the new contract for the China project. Today I have a meeting with the lawyers to clarify some of the questions I have. So the draft contract is in progress, and I expect to complete it today. The only impediment I see is time. The lawyers say they can only give me one hour and it may not be enough.",
+  "<b>Sal:</b> Hi everybody. So I had a meeting with a sub-supplier in the morning where we agreed some new deadlines. We followed up the meeting with a nice lunch, and then in the afternoon I went to the dentist. Today my plan is to finish writing a summary of yesterday's meeting, and then I'll be briefing the production team leader. I don't see any impediments at the moment.",
+  "<b>Tom:</b> Okay, I'm planning to work on the designs for the new logo for the rest of today. Oh, sorry, yesterday I spent most of the day discussing ideas for the new logo with different departments. That was difficult because I didn't have any fixed appointments with anybody, so it was really a matter of luck. So today, as I said, I'll be working on the designs and then I'll be discussing them with the people I missed yesterday. Hopefully, if they're available. Oh, I nearly forgot. Yesterday I also met with one of the new designers who will be working on this project until the end.",
+  "<b>Team leader:</b> Thank you everybody. That's great. My turn now. I've been working on the schedule for the factory shutdown. Nothing to report. I'll be spending most of today working on the plans and I hope to finish them this afternoon. I'll then be discussing them with the boss before they go public, so I won't be answering any questions at this stage."]);
+(()=>{const bank=["Worked on the new contract (China project)","Meeting lawyers; expects to finish the draft contract","Lawyers give only one hour – may not be enough","Agreed new deadlines with a sub-supplier","Finish a meeting summary; brief the production team leader","None at the moment","Discussed logo ideas with departments; met a new designer","Work on logo designs; talk to the people he missed","No fixed appointments – a matter of luck","Went to the dentist","Planned the factory shutdown schedule","Waiting for the boss to approve the budget"];
+ const P=[["Jack",[bank[0],bank[1],bank[2]]],["Sal",[bank[3],bank[4],bank[5]]],["Tom",[bank[6],bank[7],bank[8]]]];
+ task("Complete the table","Listen to Audio 3.05. For each person, choose what they said for Yesterday, Today and Problems / impediments. Some options are not needed.",c=>h("div",{class:"grid"},P.map(([n,a],pi)=>h("div",{class:"mini"},h("h5",{},n),
+   ["Yesterday","Today","Problems / impediments"].map((l,i)=>[h("label",{},l),c.f(sel(shuffle(bank,pi*3+i+1),a[i]))])))),{src:"Coursebook · 3A"})})();
+task("Work information or social detail?","A good update keeps to the point. Decide which details belong in a work update.",c=>sels(c,[
+  ["Sal: “…in the afternoon I went to the dentist.”","Social / personal detail"],["Jack: “The lawyers say they can only give me one hour.”","Work information"],
+  ["Sal: “We followed up the meeting with a nice lunch.”","Social / personal detail"],["Tom: “Yesterday I also met with one of the new designers.”","Work information"],
+  ["Sal: “Today I’ll be briefing the production team leader.”","Work information"]],["Work information","Social / personal detail"]));
+task("Which speaker was the most difficult to understand?","Listen again and check your table. Then give your opinion.",c=>[poll(["Jack","Sal","Tom"]),
+  c.f(ntx("diff",{label:"Why? (There is no single correct answer.)",starters:["He/She spoke too fast…","He corrected himself, so…","The order of information was…","It was hard to follow because…"]}))],{src:"Coursebook · 3B"});
+task("Rewrite Tom’s update","Use the notes from the table to rewrite what Tom said in a clearer order: past → planned → problem. Then read your version aloud and compare it with a partner.",c=>[
+  note("<b>Tom’s notes</b><ul><li>Yesterday: discussed logo ideas with departments; met a new designer</li><li>Today: work on designs; talk to the people he missed</li><li>Problem: no fixed appointments, so finding people is a matter of luck</li></ul>"),
+  c.f(ntx("tom",{rows:5,ph:"Yesterday I…",starters:["Yesterday I","Today I’m planning to","I’ll then be","The only impediment I see is","I don’t see any impediments at the moment."],
+  detect:[{label:"past action",re:/yesterday|\bI (spent|met|discussed|worked)\b/i},{label:"planned action",re:/today|I'?ll|I will|planning|going to|my plan/i},{label:"impediment",re:/impediment|problem|difficult|issue/i}],count:"40–70",
+  model:"Yesterday I spent most of the day discussing ideas for the new logo with different departments, and I also met one of the new designers. Today I’m planning to work on the designs, and then I’ll be discussing them with the people I missed. The only impediment I see is availability: I didn’t have any fixed appointments, so it was a matter of luck."}))],{src:"Coursebook · 4"});
+task("Predict the follow-up","Think about who the team leader will speak to after the meeting and which action items they will discuss. Make notes, then compare your ideas in pairs.",c=>c.f(ntx("pred",{rows:4,label:"Who? What action items?",starters:["She’ll probably speak to Jack about…","Sal’s action item is…","She’ll need to ask Tom…","The boss will want…"]})),{src:"Coursebook · 5"});
+
+sec("boss","Listening 3","Listening 3: the boss asks questions","After the meeting, the team leader’s boss wants updates.","ear");
+task("Asking for updates: match the halves","Match the beginnings (1–7) with the endings (a–g) to make questions the boss asks.",c=>match(c,["How are we doing with the","What’s happening with","And where are","Can you bring me up","What’s the latest","Can you give","When will you be able to bring me up to"],
+  {a:"me an update on the plans?",b:"redrafting of the China contract?",c:"to date on the programme for today?",d:"the deadlines?",e:"speed on the factory shutdown?",f:"on the new schedule?",g:"we with the logo?"},["b","d","g","c","f","a","e"]),{src:"Coursebook · Functional language 7"});
+task("Predict the answers","Before you listen, note a possible answer for each question. Use what you learned from Audio 3.05.",c=>["How are we doing with the redrafting of the China contract?","What’s happening with the deadlines?","And where are we with the logo?","Can you bring me up to date on the programme for today?","What’s the latest on the new schedule?","Can you give me an update on the plans?","When will you be able to bring me up to speed on the factory shutdown?"]
+  .map((q,i)=>h("div",{class:"row"},h("span",{class:"n"},i+1),h("div",{class:"t"},h("div",{},q),c.f(ntx("p3q"+i,{rows:2,ph:"Your possible answer…"}))))),{src:"Coursebook · 6 and 9A"});
+media("audio","media/a3-06.mp3","Audio 3.06","A conversation after the meeting",[
+  "<b>Boss:</b> How are we doing with the redrafting of the China contract?","<b>Team leader:</b> Jack is handling that. He's meeting with the lawyers today and is hoping to finish the draft today too.",
+  "<b>Boss:</b> That's good. What about Sal's meeting with the sub-suppliers yesterday? I saw her in the canteen. What's happening with the deadlines?","<b>Team leader:</b> Well, they did agree some new deadlines, but I haven't seen them yet. I'm sure they'll be okay.",
+  "<b>Boss:</b> And where are we with the logo?","<b>Team leader:</b> Tom's working hard on that. He's going round the departments getting feedback and he's meeting with the designers. It's all in hand.",
+  "<b>Boss:</b> Can you bring me up to date on the programme for today?","<b>Team leader:</b> Well, let's see. Jack is doing the contract. Sal is writing up yesterday's meeting and doing some briefings. And Tom is working on the logos. I'll be focusing on the new schedule and the factory shutdown.",
+  "<b>Boss:</b> Ah, yes. What's the latest on the new schedule?","<b>Team leader:</b> Let's see. Um, hmm…","<b>Boss:</b> Can you give me an update on the plans?","<b>Team leader:</b> Yes, I can do that now if you like.",
+  "<b>Boss:</b> Fine. When will you be able to bring me up to speed on the factory shutdown?","<b>Team leader:</b> I should be in a position to do that this afternoon. Can I come round your office, say four-ish?","<b>Boss:</b> Sounds good. Thanks."]);
+task("Check your predictions","Listen to Audio 3.06. What does the team leader say? Choose the best answer for each question.",c=>mcs(c,[
+  {q:"1  The China contract",o:["Jack is handling it and hopes to finish the draft today","Jack has already sent the final contract","The lawyers are redrafting it this week","Sal is dealing with it"]},
+  {q:"2  The deadlines",o:["New deadlines were agreed, but she hasn’t seen them yet","The deadlines have been cancelled","Nobody has discussed any deadlines","All the deadlines were missed"]},
+  {q:"3  The logo",o:["Tom is getting feedback from departments and meeting designers; it’s all in hand","The logo is finished","Tom is on a course this week","Sal is leading the logo project"]},
+  {q:"4  The programme for today",o:["Jack: contract. Sal: meeting summary and briefings. Tom: logos. Her: the schedule and the shutdown","Everyone is attending a training course","Only Jack and Tom are working today","There is a meeting with the boss all day"]},
+  {q:"5  The latest on the new schedule",o:["She doesn’t give details straight away: she needs a moment to think (“Let’s see. Um, hmm…”)","She says the schedule is finished","She says the boss must decide","She refuses to answer"]},
+  {q:"6  An update on the plans",o:["She offers to give the update now","She says she will email it tomorrow","She says she doesn’t know anything","She asks Jack to explain"]},
+  {q:"7  Bringing the boss up to speed on the shutdown",o:["This afternoon; she suggests going to his/her office at about four","Next week, by email","Tomorrow morning at nine","She says it isn’t possible"]}],11),{src:"Coursebook · 9A"});
+
+sec("lang1","Language focus","Language focus: giving updates","Past action, planned action, impediment.","pen");
+task("Complete the sentences from the audio","Use the words in the box. Each word is used once.",c=>[words(["agreed","finish","followed up","impediment","progress","see","spent","worked","work on"]),
+  ...[["Yesterday I ___ on the new contract for the China project.","worked"],["So the draft contract is in ___, and I expect to complete it today.","progress"],["The only ___ I see is time.","impediment"],["I had a meeting with a sub-supplier in the morning, where we ___ some new deadlines.","agreed"],
+  ["We ___ the meeting with a nice lunch.","followed up"],["Today my plan is to ___ writing a summary of yesterday’s meeting.","finish"],["I don’t ___ any impediments at the moment.","see"],["I’m planning to ___ the designs for the new logo.","work on"],["Yesterday I ___ most of the day discussing ideas for the new logo.","spent"]]
+  .map((s,i)=>row(i+1,gaps(c,s[0],[s[1]],{w:"8em"})))],{src:"Coursebook · 8A"});
+task("Past, planned or problem?","Is each sentence from Task above a) an update on a past action, b) about a planned action, or c) a reference to an impediment?",c=>sels(c,[
+  ["Yesterday I worked on the new contract for the China project.","a  past action"],["The draft contract is in progress, and I expect to complete it today.","b  planned action"],["The only impediment I see is time.","c  impediment"],
+  ["We agreed some new deadlines.","a  past action"],["We followed up the meeting with a nice lunch.","a  past action"],["Today my plan is to finish writing a summary.","b  planned action"],
+  ["I don’t see any impediments at the moment.","c  impediment"],["I’m planning to work on the designs for the new logo.","b  planned action"],["Yesterday I spent most of the day discussing ideas for the new logo.","a  past action"]],
+  ["a  past action","b  planned action","c  impediment"]),{src:"Coursebook · 8B"});
+task("Asking for or giving an update?","Sort the sentences.",c=>sels(c,[["What’s the latest on the new schedule?","Asking"],["Nothing to report.","Giving"],["Can you bring me up to speed on the factory shutdown?","Asking"],["I’m planning to work on the designs.","Giving"],
+  ["How are we doing with the redrafting of the China contract?","Asking"],["I should be in a position to do that this afternoon.","Giving"],["I don’t see any impediments at the moment.","Giving"],["When will you be able to bring me up to date on the programme?","Asking"]],["Asking","Giving"]));
+task("Choose the correct form","Select the best verb form.",c=>mcs(c,[
+  {q:"Yesterday I ___ with the lawyers.",o:["met","meet","am meeting"]},{q:"Today I ___ the summary.",o:["’m going to write","wrote","was writing"]},{q:"The only impediment I ___ is time.",o:["see","am seeing","saw"]},
+  {q:"We ___ some new deadlines this morning.",o:["agreed","agree","are agreeing"]},{q:"I ___ to complete the draft by Friday.",o:["expect","am expecting","expected"]},{q:"I ___ working on the schedule all week.",o:["’ve been","was","will"]},
+  {q:"I don’t ___ any impediments at the moment.",o:["see","am seeing","saw"]},{q:"Nothing to ___ at this stage.",o:["report","reporting","reported"]}],31));
+task("Build the sentence","Tap the words in the right order. Tap a word in your answer to remove it.",c=>[
+  "The only impediment I see is time","I’m planning to work on the designs for the new logo","Yesterday I spent most of the day discussing ideas","I’ll then be discussing them with the boss"].map((s,i)=>row(i+1,c.f(build(s.split(" "))))));
+
+sec("give","Speaking","Task: give your own updates","Use the format from the audio: past action, planned actions, impediments.","chat");
+const SC=[["TH37 project",["The project team has now been agreed.","The first project meeting is planned for next week. We are working on the agenda at the moment.","The final budget is expected by Friday this week, but it may not be sufficient."],
+  ["The project team has now been agreed.","We’re working on the agenda at the moment, and the first project meeting is planned for next week. I expect the final budget by Friday.","The only impediment I see is the budget: it may not be sufficient."]],
+ ["Holiday plans",["The agreed dates for the factory shutdown will be 16 Dec–4 Jan.","Discussions with department heads are happening today.","We still need to find volunteers to answer the telephones during the shutdown."],
+  ["The dates for the factory shutdown have been agreed: 16 December to 4 January.","I’m discussing the plans with the department heads today.","The only impediment is that we still need volunteers to answer the telephones during the shutdown."]],
+ ["Delivery of new office furniture",["The delivery dates were changed yesterday. The new date is Wednesday next week.","We need to inform all departments and make sure this date is OK with everyone.","We need to find someone to deal with the delivery company. (Normally Jonathan, but he is away on a course.)"],
+  ["The delivery dates were changed yesterday, and the new date is Wednesday next week.","We need to inform all departments and make sure the date is OK with everyone.","Jonathan normally deals with the delivery company, but he’s away on a course, so we need to find someone else."]]];
+task("Prepare three updates","Read the notes on each scenario. Write what you will say for each part of the format. Open the model only after you have tried.",c=>[h("div",{class:"grid"},SC.map((s,k)=>h("div",{class:"mini"},h("h5",{},s[0]),
+  h("ul",{class:"cardnote",style:"margin:0;padding-left:18px"},s[1].map(x=>h("li",{},x))),
+  ["Past action","Planned actions","Impediment"].map((l,i)=>[h("label",{},l),c.f(ntx("sc"+k+i,{rows:2,ph:["Yesterday / It has been agreed that…","Today I’m… / We’re planning to…","The only impediment I see is… / Nothing to report."][i]}))]),
+  h("details",{},h("summary",{},"Show a model update"),h("p",{},h("b",{},"Past: "),s[2][0]),h("p",{},h("b",{},"Planned: "),s[2][1]),h("p",{},h("b",{},"Impediment: "),s[2][2]))))),
+  h("div",{class:"hint"},"Phrase bank"),words(["Yesterday I…","So the … is in progress.","I’m planning to…","Today my plan is to…","The only impediment I see is…","I don’t see any impediments at the moment.","Nothing to report.","I expect to…"])],{src:"Coursebook · 10A"});
+task("Give the updates in a group","Take turns to ask for and give updates (maximum five minutes per person). Then agree on action items.",c=>[h("div",{},timer(300)),
+  h("div",{class:"hint"},"Action items from your discussion"),(()=>{const list=h("ul",{style:"margin:0;padding-left:18px"});const who=h("input",{type:"text",id:uid(),placeholder:"Who?",style:"width:8em"}),what=h("input",{type:"text",id:uid(),placeholder:"What needs to be done?",style:"width:min(22em,100%)"});
+   const addI=()=>{if(!what.value.trim())return;list.append(h("li",{},h("b",{},who.value.trim()||"Someone"),": "+what.value.trim()));who.value="";what.value="";what.focus()};
+   what.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addI()}});
+   return h("div",{class:"openf"},h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},who,what,h("button",{type:"button",class:"btn sm",onclick:addI},"Add")),list)})()],{src:"Coursebook · 10B"});
+task("Feedback","Discuss what went well and what was difficult. Who gave the clearest update, and which phrases did he/she use?",c=>[
+  checklist("fb",["Gave an update on a past action","Talked about planned actions","Referred to an impediment, or said there were none","Used phrases such as “I’m planning to…”, “The only impediment I see is…”","Kept to the point and finished within five minutes"]),
+  c.f(ntx("fb2",{label:"The clearest update was from… because…",rows:3,starters:["The clearest update was…","He/She used the phrase…","What was difficult was…"]}))],{src:"Coursebook · 10C"});
+task("Write your own stand-up update","Write an update about your own studies or work this week (50–80 words). The checker shows whether all three parts are included.",c=>c.f(ntx("own",{rows:6,ph:"Yesterday I… Today I’m planning to… The only impediment I see is…",count:"50–80",
+  detect:[{label:"past action",re:/yesterday|last (week|night)|\bI (spent|met|worked|wrote|read|finished|had)\b/i},{label:"planned action",re:/today|I'?ll|I will|planning|going to|my plan|I expect/i},{label:"impediment",re:/impediment|problem|difficult|issue|nothing to report|don'?t see any/i}],
+  model:"Yesterday I worked on the literature review for my master’s project and I met my supervisor. Today my plan is to finish the first draft of the introduction, and then I’ll be sending it to her. The only impediment I see is access to one article. I’m still waiting for the library to send it.",modelLabel:"Show an example"})));
+
+/* =========================================================
+   PART 2 — INSTRUCTIONS & STANDING YOUR GROUND (video 3.3.2–3.3.4)
+   ========================================================= */
+part(2,"Giving instructions and standing your ground","Two videos, one problem: Beata needs components in the UK by the 10th. Compare her two approaches and learn the phrases that go with them.");
+
+sec("choose","Before you watch","Which approach will Beata take?","Predict, then decide which video to watch first.","flag");
+task("Choose an approach","In small groups, discuss which approach Beata should take in her discussion with Clarice. Then decide which video your class will watch first.",c=>[
+  note("<b>Option A</b> – Beata should be polite and friendly to Clarice, but at the same time needs to show her authority. She should stand her ground.<br><br><b>Option B</b> – Beata should be polite and friendly to Clarice, but at the same time show Clarice that she is willing to help. They need to work well together."),
+  h("div",{class:"tabs",id:"pick"}),h("div",{class:"hint",id:"pickout"},"Pick an option to see which video to watch first."),
+  c.f(ntx("pick",{label:"Your reasons",starters:["I think Option A is better because…","In my opinion Option B will work because…","Beata needs to…"]}))],{src:"Coursebook · 3A"});
+(()=>{const box=document.getElementById("pick"),out=document.getElementById("pickout");[["Option A first","Watch Option A (clip 3.3.2) first, then Option B (clip 3.3.3)."],["Option B first","Watch Option B (clip 3.3.3) first, then Option A (clip 3.3.2)."]].forEach(([l,t])=>
+  box.append(h("button",{type:"button",onclick(e){[...box.children].forEach(b=>b.classList.remove("on"));e.target.classList.add("on");out.textContent=t}},l)))})();
+
+sec("watch","Watch and compare","Watch Option A and Option B","Answer the same four questions for each video.","play");
+media("video","media/v332.mp4","Video 3.3.2","Option A: Beata shows her authority",[
+  "But things have changed now. You need to meet this new deadline. I'm afraid I can't compromise on this. So there's no flexibility at all? How about a few days later? I'm afraid I'm just not that flexible. My hands are tied. We need that shipment by the tenth.",
+  "All right. Let's be clear here. You now need me to get these components to the UK by the 10th, and I have to cover all the costs myself? Exactly. Yes. Seriously, Beata, there's nothing you can do here? No flexibility? Fine. Leave it with me. I'll call the factory in Shenzhen and get back to you. Excellent. Thank you.",
+  "<i>Beata (thinking):</i> I got what I wanted, which is good. And she knows that I am the boss, which is also good. I don't think I'm going to have too many problems with Clarice in the future."]);
+task("Option A: understand the outcome","Watch Option A and choose the best answer.",c=>mcs(c,[
+  {q:"Is there a solution? If so, what is it?",o:["Yes. Clarice will call the factory in Shenzhen and get the components to the UK by the 10th, paying all the costs herself","Yes. Beata agrees to move the deadline a few days later","Yes. Beata and Clarice share the extra costs","No. They cannot agree"]},
+  {q:"How do they arrive at the solution?",o:["Beata refuses to compromise and uses her authority; Clarice has to accept","They look for another supplier together","Beata gives Clarice more time","Clarice persuades Beata to share the costs"]},
+  {q:"How does Clarice feel? Why? (Judge from her words and tone.)",o:["Pressured and frustrated: there is no flexibility and she must pay all the costs","Delighted: Beata has solved her problem","Relaxed: the deadline is easy to meet","Proud: Beata has praised her work"]},
+  {q:"How will this affect their future working relationship?",o:["Beata thinks she won’t have problems with Clarice, but Clarice may feel pushed around","It will become much stronger because they worked together","They will end the contract","It will not change at all"]}],5),{src:"Coursebook · 3B"});
+media("video","media/v333.mp4","Video 3.3.3","Option B: Beata and Clarice work together",[
+  "Yes, I know that Daniel cleared the existing schedule, but it doesn't change anything. We still need the shipment by the tenth. As I said earlier, I have no room for manoeuvre on this. It's a pity we don't have another container leaving this week. We could have sent them straight away. As I say, they're ready to go.",
+  "So it seems to me we have two problems here. I need the components to arrive by the tenth. You need to be able to cover additional costs. How about this? I could speak to one of our other suppliers. We have another container leaving China this week. Maybe they'll have some space. That could work. We're talking two cubic metres maximum. Let's make some calls. I'll see if we can get the components down to the docks in time. Pretty sure we can. Do you know where the container is right now? Probably still in the factory. Where's that? I couldn't point it out on a map, but I know it's in Guangzhou. That's near Shenzhen, right? Looks like this could be a win for both of us. A big win! And all before lunchtime too.",
+  "<i>Beata (thinking):</i> I'm very happy with how that meeting went. I got what I wanted, and I think that listening to Clarice and trying to solve her problem made our working relationship stronger. That will help me in the future."]);
+task("Option B: understand the outcome","Watch Option B and choose the best answer.",c=>mcs(c,[
+  {q:"Is there a solution? If so, what is it?",o:["Yes. Beata speaks to one of her other suppliers who has a container leaving China this week, so the components can reach the docks in time","Yes. Clarice pays for faster shipping herself","Yes. Beata agrees to a later deadline","No. They cannot find a solution"]},
+  {q:"How do they arrive at the solution?",o:["They name both problems (the deadline and the extra costs) and then look for a solution together","Beata orders Clarice to find a solution","They wait for Daniel to decide","Clarice refuses and Beata gives in"]},
+  {q:"How does Clarice feel? Why?",o:["Positive: her cost problem is solved and it is “a win for both of us”","Angry: Beata has ignored her","Worried: the container is lost","Bored: the meeting is too long"]},
+  {q:"How will this affect their future working relationship?",o:["It will be stronger, because Beata listened and helped solve Clarice’s problem","It will be weaker, because Beata changed her mind","It will not change","It will end"]}],9),{src:"Coursebook · 3B"});
+task("Option A, Option B or both?","Which video does each statement describe?",c=>sels(c,[["Beata says, “My hands are tied.”","Option A"],["Beata says, “I have no room for manoeuvre on this.”","Option B"],["Beata repeats that the shipment is needed by the 10th.","Both"],
+  ["Clarice has to cover all the costs herself.","Option A"],["Beata offers to speak to another supplier.","Option B"],["Beata thinks she has shown that she is the boss.","Option A"],["Beata thinks listening to Clarice made their relationship stronger.","Option B"],
+  ["Clarice asks, “How about a few days later?”","Option A"],["The speakers talk about a container leaving China this week.","Option B"]],["Option A","Option B","Both"]));
+task("Beata or Clarice? (Option A)","Who says each line in Option A?",c=>sels(c,[["“I’m afraid I can’t compromise on this.”","Beata"],["“So there’s no flexibility at all?”","Clarice"],["“How about a few days later?”","Clarice"],["“My hands are tied.”","Beata"],
+  ["“…and I have to cover all the costs myself?”","Clarice"],["“You need to meet this new deadline.”","Beata"],["“Fine. Leave it with me.”","Clarice"],["“Excellent. Thank you.”","Beata"]],["Beata","Clarice"]));
+task("Listen for the missing word: Option A","Watch Option A again and complete the lines.",c=>[["But things have ___ now. You need to ___ this new deadline.","changed","meet"],["I’m afraid I can’t ___ on this.","compromise"],["How about a few days ___?","later"],["My ___ are tied.","hands"],
+  ["I have to ___ all the costs myself?","cover"],["___ it with me. I’ll call the factory in Shenzhen.","Leave"]].map((s,i)=>row(i+1,gaps(c,s[0],s.slice(1),{w:"8em"}))));
+task("Listen for the missing word: Option B","Watch Option B again and complete the lines.",c=>[["I know that Daniel ___ the existing schedule, but it doesn’t change anything.","cleared"],["I have no room for ___ on this.",[/^man(o|oe)uvre$|^maneuver$/i],"manoeuvre"],["So it seems to me we have two ___ here.","problems"],
+  ["How about ___? I could speak to one of our other suppliers.","this"],["We’re talking two cubic ___ maximum.",["metres","meters"]],["Looks like this could be a ___ for both of us.","win"],["Listening to Clarice and trying to ___ her problem made our working relationship stronger.","solve"]]
+  .map((s,i)=>{const a=s[1],o={w:"8em"};if(s[2])o.show=s[2];return row(i+1,gaps(c,s[0],[a],o))}));
+task("Discuss the two approaches","In pairs, discuss these questions. Your notes are saved in this browser.",c=>[
+  c.f(ntx("d1",{label:"1  How did the discussions go? Was one approach better than the other? Give reasons.",starters:["Option A worked because…","Option B was better because…","The outcome for Clarice was…"]})),
+  c.f(ntx("d2",{label:"2  Can you think of any other ways Beata might have handled the situation?",starters:["Beata could have…","She might have asked Clarice…","Another option would be to…"]}))],{src:"Coursebook · 4"});
+
+sec("concl","Conclusions","Conclusions: telling people what to do","Watch the Conclusions section.","star");
+media("video","media/v334.mp4","Video 3.3.4","Conclusions",[
+  "We all have times when people tell us what to do. We all have times when we need to tell other people what to do.",
+  "In the clip, we see two ways of doing this. In option A, we see how Beata chooses to use her authority to get the job done. She's in charge and she knows that Clarice will do what she wants. In option B, we see Beata and Clarice working together to find a solution to the problem. So here, she also achieves what she wants.",
+  "But the outcome seems to be better for Clarice. I think in this option their relationship improves too. Of course, every situation is different and it is impossible to say what always works best. But there is an English proverb which might help: “to put yourself in the other person's shoes”.",
+  "How would you feel if someone didn't treat you in the way that you treated them? Would you still respect them and work hard for them? This is a question every person in authority has to think about."]);
+task("True or false?","Watch the Conclusions video and decide.",c=>tfs(c,[["In Option A, Beata uses her authority to get the job done.",true],["In Option B, Beata and Clarice look for a solution together.",true],["The speaker thinks the outcome in Option B seems better for Clarice.",true],
+  ["The speaker says one approach always works best.",false],["The speaker says every situation is different.",true],["The speaker says only managers need to think about how others feel.",false]]),{src:"Coursebook · 5"});
+task("Complete the conclusions","Watch again and complete the sentences.",c=>[["In Option A, Beata chooses to use her ___ to get the job done.","authority"],["Every situation is ___ .","different"],["An English proverb says: “to put yourself in the other person’s ___ .”","shoes"],["Would you still ___ them and work hard for them?","respect"]].map((s,i)=>row(i+1,gaps(c,s[0],[s[1]],{w:"8em"}))));
+task("What does the proverb mean?","“To put yourself in the other person’s shoes” means…",c=>c.f(rad(["to imagine how the other person feels","to borrow something from a colleague","to take over someone’s job","to follow someone’s instructions"],"to imagine how the other person feels",{seed:6})));
+task("What do you need to think about?","What do you need to think about when telling people what to do? Do you agree with the speaker? Why / why not?",c=>[
+  poll(["Strongly agree","Partly agree","Disagree"]),
+  c.f(ntx("conc",{label:"Your opinion",rows:3,starters:["When I tell people what to do, I need to think about…","I (partly) agree because…","I’d add that…"]}))],{src:"Coursebook · 5"});
+task("Leaders and relationships","Think about the questions, then discuss your answers with a partner.",c=>[
+  c.f(ntx("r1",{label:"1  Is it always important for leaders to build good relationships with the people they work with? Give examples when it might not be important.",rows:4,starters:["It is important because…","It might not be important when…","For example, in an emergency…"]})),
+  c.f(ntx("r2",{label:"2  How do you think you would deal with such a situation?",rows:3,starters:["In Beata’s position, I would…","I would start by…","If I were Clarice, I would…"]}))],{src:"Coursebook · 6"});
+
+sec("lang2","Language focus","Language focus: instructions and standing your ground","Phrases from the videos.","pen");
+task("Match to make sentences from the video","Match 1–7 with a–h. There is one ending you do not need.",c=>match(c,["Can you bring Clarice","No problem, leave it","I have no room for","You need to meet this","I can’t compromise","I think we","I’m afraid I’m just"],
+  {a:"new deadline.",b:"on this.",c:"with me.",d:"can do it.",e:"able to do it.",f:"manoeuvre on this.",g:"not that flexible.",h:"up to speed?"},["h","c","f","a","b","d","g"]),{src:"Coursebook · 7A"});
+const CAT=["a  telling someone what to do","b  responding to an instruction","c  standing your ground"];
+task("Sort the sentences","Match the sentences from the previous task with the categories.",c=>sels(c,[["Can you bring Clarice up to speed?",CAT[0]],["No problem, leave it with me.",CAT[1]],["I have no room for manoeuvre on this.",CAT[2]],["You need to meet this new deadline.",CAT[0]],
+  ["I can’t compromise on this.",CAT[2]],["I think we can do it.",CAT[1]],["I’m afraid I’m just not that flexible.",CAT[2]]],CAT),{src:"Coursebook · 7B"});
+task("Sort more phrases","Match the phrases with the same three categories.",c=>sels(c,[["I’m sorry, there’s no flexibility on this deadline.",CAT[2]],["Yes, I can certainly do that.",CAT[1]],["We need you to [lower your costs / get more resources].",CAT[0]],["I’d like you to change the [delivery date / deadline / supplier].",CAT[0]],
+  ["I would like to help you, but I can’t.",CAT[2]],["Sure, no problem.",CAT[1]],["My hands are tied.",CAT[2]]],CAT),{src:"Coursebook · 7C"});
+task("From direct to polite","Put each set of phrases in order, from the most direct (1) to the most polite (4).",c=>[
+  h("div",{class:"hint"},"Telling someone what to do"),c.f(order(["Change the supplier.","You need to change the supplier.","I’d like you to change the supplier.","Could you possibly look at changing the supplier?"],{seed:12})),
+  h("div",{class:"hint"},"Standing your ground"),c.f(order(["No.","I can’t compromise on this.","I’m afraid I can’t compromise on this.","I would like to help you, but I can’t."],{seed:14}))]);
+task("Choose the best response","What would you say?",c=>mcs(c,[
+  {q:"Your manager says: “I’d like you to change the delivery date to Monday.” You can do it.",o:["Sure, no problem.","My hands are tied.","I’m afraid I can’t compromise on this."]},
+  {q:"A client asks you to cut the price by 30%. You cannot.",o:["I would like to help you, but I can’t.","Sure, no problem.","Leave it with me."]},
+  {q:"A colleague asks if you can finish the report by Friday. You are confident.",o:["Yes, I can certainly do that.","I have no room for manoeuvre on this.","I’m afraid I’m just not that flexible."]},
+  {q:"You need a supplier to reduce costs.",o:["We need you to lower your costs.","My hands are tied.","Sure, no problem."]},
+  {q:"A customer asks you to move a contract deadline by two weeks. You cannot.",o:["I’m sorry, there’s no flexibility on this deadline.","Sure, no problem.","We need you to get more resources."]},
+  {q:"Your boss asks: “Can you bring the new colleague up to speed?”",o:["Yes, leave it with me.","I can’t compromise on this.","I have no room for manoeuvre on this."]}],71));
+task("Make the instruction less direct","Rewrite each instruction with <b>We need you to…</b> or <b>I’d like you to…</b>.",c=>[["Lower your costs.","lower your costs"],["Change the delivery date.","change the delivery date"],["Get more resources.","get more resources"]]
+  .map((s,i)=>row(i+1,h("span",{},s[0]+"  →  "),c.f(txt([new RegExp("^(we need you to|i'?d like you to|i would like you to) "+s[1]+"\\.?$","i")],{w:"min(24em,100%)",show:"We need you to "+s[1]+"."})))));
+
+sec("role","Role-play","Role-play: giving instructions and standing your ground","Work in pairs. Use at least four phrases from this unit.","chat");
+const RP=[["Supplier deadline",["A  Project manager. You need the prototype five working days earlier. Your client’s launch date cannot change.","B  Supplier. Your team is fully booked. You can only speed things up if you get extra budget."]],
+ ["Conference room",["A  Event coordinator. You need a bigger room on the same day, at no extra cost.","B  Venue manager. Every large room is booked, but you could offer a different day or extra equipment."]],
+ ["Group project",["A  Team leader. You need a team member to take on one more task before Friday.","B  Team member. You are already overloaded and want to refuse politely, or suggest another solution."]]];
+task("Choose a role-play","Pick a situation, decide who is A and B, and prepare for 30 seconds. Then play it for three minutes and switch roles.",c=>[h("div",{class:"roles"},RP.map(r=>h("div",{class:"mini"},h("h5",{},r[0]),r[1].map(x=>h("p",{class:"cardnote"},x))))),
+  h("div",{},timer(180)),h("div",{class:"hint"},"Tick the phrases you used"),checklist("rp",["You need to… / We need you to…","I’d like you to change the…","Sure, no problem. / Yes, I can certainly do that.","Leave it with me.","I’m sorry, there’s no flexibility on this.","I’m afraid I can’t compromise on this.","I would like to help you, but I can’t.","My hands are tied."])]);
+task("Reflect on the role-play","Which approach did you use, A (authority) or B (working together)? How did the other person feel?",c=>c.f(ntx("rpref",{rows:4,starters:["I used the A / B approach because…","My partner seemed…","Next time I would…"]})));
+
+/* ---------- wrap-up ---------- */
+sec("wrap","Wrap-up","Your results","Points come from the tasks you have checked.","star");
+(()=>{const box=h("div",{class:"card"},h("div",{class:"thead"},h("span",{class:"tnum"},"Summary"),h("div",{},h("h4",{},"Auto-checked tasks"))),h("div",{id:"resbox",style:"margin-top:10px"}),
+  h("div",{class:"foot"},h("button",{type:"button",class:"btn ghost",onclick(){tasks.forEach(t=>t.reset());store.clear();document.querySelectorAll(".ck input").forEach(i=>i.checked=false);refresh()}},"Reset everything")));add(box);
+  add(h("div",{class:"card"},h("div",{class:"thead"},h("span",{class:"tnum"},"Self-check"),h("div",{},h("h4",{},"I can…"))),h("div",{class:"tbody",style:"margin-top:8px"},checklist("can",[
+   "ask for an update and give one (past action, planned action, impediment)","use words like impediment, action item, progress and follow up","tell someone what to do politely and directly","respond to an instruction","stand my ground without being rude","explain why putting myself in the other person’s shoes can help"]))));
+  renderRes=()=>{const rb=document.getElementById("resbox");rb.innerHTML="";tasks.filter(t=>t.pts>0).forEach(t=>rb.append(h("div",{class:"resrow"},h("span",{class:"l"},"Task "+t.n+" · "+t.title),
+    h("span",{class:"pbar"},h("i",{style:"width:"+(t.done?Math.round(100*t.score/t.pts):0)+"%"})),h("span",{class:"s"},t.done?t.score+"/"+t.pts:"–"))))}})();
+
+/* ---------- nav ---------- */
+const pills=document.getElementById("pills");
+secs.forEach(s=>pills.append(h("button",{type:"button","data-id":s.id,onclick(){document.getElementById(s.id).scrollIntoView({behavior:"smooth",block:"start"})}},s.label)));
+document.getElementById("chipTasks").textContent=tasks.length+" tasks";
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){[...pills.children].forEach(b=>b.classList.toggle("on",b.dataset.id===e.target.id));const on=pills.querySelector(".on");if(on&&on.scrollIntoView){const p=pills;p.scrollTo({left:on.offsetLeft-60,behavior:"smooth"})}}})},{rootMargin:"-20% 0px -70% 0px"});secs.forEach(s=>io.observe(document.getElementById(s.id)))}
+refresh();
+</script>
+
+</body></html>
